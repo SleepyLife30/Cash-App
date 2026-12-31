@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#00d632">
+  <meta name="description" content="A fictional wallet simulator for roleplay. No real money moves.">
+  <title>GreenPocket — Simulation Wallet</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="GreenPocket home"><span class="brand-mark">g</span><span>greenpocket</span></a>
+      <button class="avatar" id="profileButton" aria-label="Open profile">M</button>
+    </header>
+
+    <div class="sim-banner"><span class="pulse"></span> DEMO WALLET · SIMULATED PAYMENTS ONLY</div>
+
+    <main>
+      <section class="view active" id="homeView">
+        <div class="greeting"><div class="eyebrow" id="greeting">YOUR ROLEPLAY WALLET</div><h1>Balance</h1></div>
+        <div class="balance-card">
+          <div class="balance-label">Available demo balance</div>
+          <div class="balance-amount" id="balance">$0.00</div>
+          <div class="balance-bottom"><span id="cashtagDisplay">$mason</span><span class="demo-pill">DEMO FUNDS</span></div>
+        </div>
+        <div class="quick-actions">
+          <button class="action primary" data-open="payView"><span class="action-icon">↗</span>Pay</button>
+          <button class="action" data-open="requestView"><span class="action-icon">↓</span>Request</button>
+          <button class="action" id="addFundsButton"><span class="action-icon">＋</span>Add</button>
+        </div>
+        <div class="section-head"><h2>Activity</h2><button class="text-button" data-open="activityView">See all</button></div>
+        <div id="recentActivity" class="activity-list"></div>
+        <div class="empty-state" id="homeEmpty"><div class="empty-icon">↔</div><b>No activity yet</b><span>Your pretend payments will show up here.</span></div>
+      </section>
+
+      <section class="view" id="payView">
+        <button class="back-button" data-open="homeView">‹ Back</button>
+        <div class="page-title"><div class="eyebrow">SIMULATED TRANSFER</div><h1>Pay</h1><p>Send pretend funds to a roleplay contact.</p></div>
+        <form id="payForm" class="panel form-panel">
+          <label>To</label><input id="payTo" maxlength="32" placeholder="$username or display name" required>
+          <label>Amount</label><div class="money-input"><span>$</span><input id="payAmount" type="number" min="0.01" max="9999999" step="0.01" placeholder="0.00" required></div>
+          <label>For</label><input id="payNote" maxlength="80" placeholder="What's it for? (optional)">
+          <div class="notice">This creates a local demo transaction only. It does not send money.</div>
+          <button class="submit-button" type="submit">Send demo payment</button>
+        </form>
+      </section>
+
+      <section class="view" id="requestView">
+        <button class="back-button" data-open="homeView">‹ Back</button>
+        <div class="page-title"><div class="eyebrow">SIMULATED REQUEST</div><h1>Request</h1><p>Create a pretend payment request.</p></div>
+        <form id="requestForm" class="panel form-panel">
+          <label>From</label><input id="requestFrom" maxlength="32" placeholder="$username or display name" required>
+          <label>Amount</label><div class="money-input"><span>$</span><input id="requestAmount" type="number" min="0.01" max="9999999" step="0.01" placeholder="0.00" required></div>
+          <label>For</label><input id="requestNote" maxlength="80" placeholder="What's it for? (optional)">
+          <div class="notice">Requests are fictional records and do not notify anyone.</div>
+          <button class="submit-button" type="submit">Create demo request</button>
+        </form>
+      </section>
+
+      <section class="view" id="activityView">
+        <button class="back-button" data-open="homeView">‹ Back</button>
+        <div class="page-title"><div class="eyebrow">YOUR RECORDS</div><h1>Activity</h1><p>All locally stored roleplay transactions.</p></div>
+        <div class="activity-tools"><input id="activitySearch" placeholder="Search activity…" aria-label="Search activity"><button id="clearSearch" class="small-outline">Clear</button></div>
+        <div id="allActivity" class="activity-list"></div>
+        <div class="empty-state" id="activityEmpty"><div class="empty-icon">⌕</div><b>Nothing found</b><span>Try another search or create a demo transaction.</span></div>
+      </section>
+
+      <section class="view" id="profileView">
+        <button class="back-button" data-open="homeView">‹ Back</button>
+        <div class="page-title"><div class="eyebrow">ACCOUNT SETTINGS</div><h1>Profile</h1><p>Customize your fictional wallet.</p></div>
+        <div class="panel form-panel">
+          <label>Display name</label><input id="displayName" maxlength="28" placeholder="Your name">
+          <label>$Cashtag</label><input id="cashtag" maxlength="20" placeholder="$yourname">
+          <button class="submit-button" id="saveProfile">Save profile</button>
+        </div>
+        <div class="panel danger-panel">
+          <h3>Demo wallet controls</h3>
+          <p>Resetting permanently clears this app's local demo balance and activity on this device.</p>
+          <button class="danger-button" id="resetWallet">Reset demo wallet</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item selected" data-open="homeView"><span>⌂</span>Home</button>
+      <button class="nav-item" data-open="activityView"><span>◷</span>Activity</button>
+      <button class="nav-item" data-open="payView"><span class="nav-plus">↗</span>Pay</button>
+      <button class="nav-item" data-open="profileView"><span>◉</span>Profile</button>
+    </nav>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
